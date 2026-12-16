@@ -136,25 +136,25 @@ const FAQS = [
     id: 'included',
     question: "What's included?",
     answer:
-      "Your package includes return ground transfer from Terrace, helicopter access, certified guides, all meals, lodging, powder skis/poles and complete safety equipment (transceivers, probe, shovel, radio & airbag). What's not included: Extra vertical footage, pre & post trip hotels, flights, alcoholic and specialty drinks, gift shop purchases, massages and tips.",
+      "Your package includes return ground transfer from Terrace, helicopter access, certified guides, all meals, lodging, powder skis/poles and complete safety equipment (transceivers, probe, shovel, radio & airbag). What's not included: 5% GST, extra vertical footage, pre & post trip hotels, flights, travel insurance, alcoholic and specialty drinks, gift shop purchases, massages and tips.",
   },
   {
     id: 'safety',
     question: 'Is it safe?',
     answer:
-      'Safety is our top priority. All guests are trained on avalanche equipment, travel with ACMG-certified guides, and carry ABS airbag systems. Our guides assess conditions daily and choose terrain accordingly.',
+      'Safety is our top priority. All guests are trained on avalanche equipment, travel with ACMG, UIAGM or CSGA certified guides, and carry ABS airbag systems. Our guides assess conditions daily and choose terrain accordingly.',
   },
   {
     id: 'day',
     question: 'What does a typical day look like?',
     answer:
-      "After breakfast, you'll fly out around 8:30 AM. Expect 6-12+ runs totaling 5,000-10,000+ vertical meters. Lunch is in the mountains. You're usually back at the lodge by 4 PM for a hot tub, sauna, and dinner.",
+      "After breakfast, groups head out between 9:00 and 10:00 AM. Expect 8-15 runs totaling 5,000-10,000+ vertical meters. Lunch is in the mountains. Skiing typically finishes between 4:30 and 5:00 PM (2 PM on your last day), then it's back to the lodge for a hot tub, sauna, and dinner.",
   },
   {
     id: 'lodge',
     question: 'Which lodge should I choose?',
     answer:
-      'Bell 2 Lodge is great for strong intermediate to expert skiers who want a remote, off-grid experience. Ripley Creek is for experts only - steeper terrain, 30% more snow and quirky historic town setting.',
+      'Bell 2 Lodge is great for strong intermediate to expert skiers who want a remote, off-grid experience. Ripley Creek is for advanced to expert skiers - steeper terrain, 20-30% more snow and quirky historic town setting.',
   },
   {
     id: 'bring',

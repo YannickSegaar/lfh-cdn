@@ -24,76 +24,6 @@
 import { LFH_TOURS, LFH_COLORS, LFH_ASSETS } from './lfh-tours-data.js';
 
 // ============================================================================
-// TOUR DATES (2027 Season)
-// ============================================================================
-
-export const TOUR_DATES = {
-  '7day': [
-    { value: '2027-01: Dec 30 - Jan 6', label: 'Dec 30 - Jan 6' },
-    { value: '2027-02: Jan 6 - 13', label: 'Jan 6 - 13' },
-    { value: '2027-03: Jan 13 - 20', label: 'Jan 13 - 20' },
-    { value: '2027-04: Jan 20 - 27', label: 'Jan 20 - 27' },
-    { value: '2027-05: Jan 27 - Feb 3', label: 'Jan 27 - Feb 3' },
-    { value: '2027-06: Feb 3 - 10', label: 'Feb 3 - 10' },
-    { value: '2027-07: Feb 10 - 17', label: 'Feb 10 - 17' },
-    { value: '2027-08: Feb 17 - 24', label: 'Feb 17 - 24' },
-    { value: '2027-09: Feb 24 - Mar 3', label: 'Feb 24 - Mar 3' },
-    { value: '2027-10: Mar 3 - 10', label: 'Mar 3 - 10' },
-    { value: '2027-11: Mar 10 - 17', label: 'Mar 10 - 17' },
-    { value: '2027-12: Mar 17 - 24', label: 'Mar 17 - 24' },
-    { value: '2027-13: Mar 24 - 31', label: 'Mar 24 - 31' },
-  ],
-  '5day': [
-    { value: '2027-01: Jan 3 - 8', label: 'Jan 3 - 8' },
-    { value: '2027-02: Jan 10 - 15', label: 'Jan 10 - 15' },
-    { value: '2027-03: Jan 17 - 22', label: 'Jan 17 - 22' },
-    { value: '2027-04: Jan 24 - 29', label: 'Jan 24 - 29' },
-    { value: '2027-05: Jan 31 - Feb 5', label: 'Jan 31 - Feb 5' },
-    { value: '2027-06: Feb 7 - 12', label: 'Feb 7 - 12' },
-    { value: '2027-07: Feb 14 - 19', label: 'Feb 14 - 19' },
-    { value: '2027-08: Feb 21 - 26', label: 'Feb 21 - 26' },
-    { value: '2027-09: Feb 28 - Mar 5', label: 'Feb 28 - Mar 5' },
-    { value: '2027-10: Mar 7 - 12', label: 'Mar 7 - 12' },
-    { value: '2027-11: Mar 14 - 19', label: 'Mar 14 - 19' },
-    { value: '2027-12: Mar 21 - 26', label: 'Mar 21 - 26' },
-    { value: '2027-13: Mar 28 - Apr 2', label: 'Mar 28 - Apr 2' },
-    { value: '2027-14: Apr 4 - 9', label: 'Apr 4 - 9' },
-  ],
-  '4day': [
-    { value: '2027-01: Jan 5 - 9', label: 'Jan 5 - 9' },
-    { value: '2027-02: Jan 12 - 16', label: 'Jan 12 - 16' },
-    { value: '2027-03: Jan 19 - 23', label: 'Jan 19 - 23' },
-    { value: '2027-04: Jan 26 - 30', label: 'Jan 26 - 30' },
-    { value: '2027-05: Feb 2 - 6', label: 'Feb 2 - 6' },
-    { value: '2027-06: Feb 9 - 13', label: 'Feb 9 - 13' },
-    { value: '2027-07: Feb 16 - 20', label: 'Feb 16 - 20' },
-    { value: '2027-08: Feb 23 - 27', label: 'Feb 23 - 27' },
-    { value: '2027-09: Mar 2 - 6', label: 'Mar 2 - 6' },
-    { value: '2027-10: Mar 9 - 13', label: 'Mar 9 - 13' },
-    { value: '2027-11: Mar 16 - 20', label: 'Mar 16 - 20' },
-    { value: '2027-12: Mar 23 - 27', label: 'Mar 23 - 27' },
-  ],
-  'safari10': [
-    { value: '2027-01: Jan 6 - 16', label: 'Jan 6 - 16 (10-Day)' },
-    { value: '2027-02: Jan 20 - 30', label: 'Jan 20 - 30 (10-Day)' },
-    { value: '2027-03: Feb 3 - 13', label: 'Feb 3 - 13 (10-Day)' },
-    { value: '2027-04: Feb 17 - 27', label: 'Feb 17 - 27 (10-Day)' },
-    { value: '2027-05: Mar 3 - 13', label: 'Mar 3 - 13 (10-Day)' },
-    { value: '2027-06: Jan 6 - 15', label: 'Jan 6 - 15 (9-Day)' },
-    { value: '2027-07: Feb 10 - 19', label: 'Feb 10 - 19 (9-Day)' },
-  ],
-  'safari7': [
-    { value: '2027-01: Jan 13 - 20', label: 'Jan 13 - 20' },
-    { value: '2027-02: Jan 27 - Feb 3', label: 'Jan 27 - Feb 3' },
-    { value: '2027-03: Feb 10 - 17', label: 'Feb 10 - 17' },
-    { value: '2027-04: Feb 24 - Mar 3', label: 'Feb 24 - Mar 3' },
-    { value: '2027-05: Mar 10 - 17', label: 'Mar 10 - 17' },
-    { value: '2027-06: Mar 24 - 31', label: 'Mar 24 - 31' },
-  ],
-  'private': null,
-};
-
-// ============================================================================
 // COUNTRY LIST
 // ============================================================================
 
@@ -547,10 +477,9 @@ export function renderBookingForm(container, options = {}) {
   let selectedCatSkied = '';
   let selectedHeliSkied = '';
 
-  // Get tour dates — prefer pricingWeeks data, fall back to TOUR_DATES
   const tourDates = tour.pricingWeeks
     ? tour.pricingWeeks.map(w => ({ value: w.tourNo + ': ' + w.dates, label: w.dates }))
-    : (TOUR_DATES[tour.id] || null);
+    : null; // private tours have no fixed dates
   const isPrivate = tour.id === 'private';
   let selectedDates = [];
 
@@ -594,6 +523,7 @@ export function renderBookingForm(container, options = {}) {
           <p class="lfhte-bf-tour-name">${tour.name}</p>
           <p class="lfhte-bf-tour-meta">${tour.duration} &middot; ${lodgesDisplay}${tour.verticalGuarantee ? ` &middot; ${tour.verticalGuarantee} vertical` : ''}</p>
           <p class="lfhte-bf-tour-price">From $${tour.priceFrom.toLocaleString()} CAD</p>
+          ${tour.verticalNote ? `<p class="lfhte-bf-tour-meta">${tour.verticalNote}</p>` : ''}
         </div>
       </div>
 
@@ -767,6 +697,7 @@ export function renderBookingForm(container, options = {}) {
           <p class="lfhte-bf-tour-name">${tour.name}</p>
           <p class="lfhte-bf-tour-meta">${tour.duration} &middot; ${lodgesDisplay}${tour.verticalGuarantee ? ` &middot; ${tour.verticalGuarantee} vertical` : ''}</p>
           <p class="lfhte-bf-tour-price">From $${tour.priceFrom.toLocaleString()} CAD</p>
+          ${tour.verticalNote ? `<p class="lfhte-bf-tour-meta">${tour.verticalNote}</p>` : ''}
         </div>
       </div>
 
