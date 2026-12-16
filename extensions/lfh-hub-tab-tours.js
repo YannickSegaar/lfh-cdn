@@ -22,7 +22,7 @@
  */
 
 import {
-  LFH_TOURS, LFH_COLORS, LFH_VIDEOS, INCLUDED_ITEMS_REGULAR, INCLUDED_ITEMS_PRIVATE,
+  LFH_SEASONS, defaultSeason, LFH_COLORS, LFH_VIDEOS, INCLUDED_ITEMS_REGULAR, INCLUDED_ITEMS_PRIVATE,
   silentVariableUpdate, interactWithAgent, lodgeName, lodgeBadgeColor,
   trackHubTourViewed, trackHubFilterUsed, trackHubHighIntent, getVideoEmbedUrl,
   setPendingAction,
@@ -38,6 +38,7 @@ let _state = null;
 export function getToursTabState() {
   if (!_state) return null;
   return {
+    tourSeason: _state.tourSeason,
     currentView: _state.currentView,
     currentTourId: _state.currentTourId,
     activeFilters: { ..._state.activeFilters },
@@ -59,18 +60,35 @@ export function renderToursTab(container, config, savedState) {
     onSwitchTab, onActionTaken, onCloseHub, requestCloseWithAction,
     webhookUrl = '', conversationId = null, userId = null,
     visitorContext = {}, conversationHistory = null, intentSignals = {},
-    isMobile = false, tourId = null,
+    isMobile = false, tourId = null, initialLodgeFilter = null,
   } = config;
 
   // Initialize or restore state
+  // "View Tours" on a lodge: start a fresh list for that lodge, in the season already chosen.
+  if (initialLodgeFilter) {
+    savedState = {
+      tourSeason: savedState?.tourSeason,
+      activeFilters: { lodge: initialLodgeFilter, duration: 'all', season: [] },
+    };
+  }
+
   _state = {
-    filteredTours: [...LFH_TOURS],
+    tourSeason: savedState?.tourSeason || defaultSeason(),
+    filteredTours: [],
     activeFilters: savedState?.activeFilters || { lodge: 'all', duration: 'all', season: [] },
     compareTours: savedState?.compareTours || [],
     currentView: savedState?.currentView || 'grid',
     currentTourId: savedState?.currentTourId || null,
     actionTaken: false,
   };
+
+  const season = () => LFH_SEASONS[_state.tourSeason];
+  const findTour = (id) => season().tours.find(t => t.id === id);
+  // The season travels inside the tour name, so it reaches the emails and the agent.
+  const withSeason = (tour) => `${tour.name} (${_state.tourSeason} season)`;
+  const durationOptions = () => '<option value="all">All Durations</option>' + season().tours
+    .map(t => `<option value="${t.id}">${t.id === 'private' ? 'Private' : t.name.replace(' Tour', '')}</option>`)
+    .join('');
 
   // Build DOM structure
   container.innerHTML = '';
@@ -80,6 +98,9 @@ export function renderToursTab(container, config, savedState) {
   filterBar.className = 'lfhte-filter-bar';
   filterBar.id = 'lfhte-filter-bar';
   filterBar.innerHTML = `
+    <div class="lfhte-season-tabs" role="group" aria-label="Season">
+      ${Object.keys(LFH_SEASONS).map(year => `<button type="button" class="lfhte-season-tab" data-season="${year}">${LFH_SEASONS[year].label}</button>`).join('')}
+    </div>
     <div class="lfhte-filters-row">
       <div class="lfhte-filter-group">
         <label>Lodge</label>
@@ -93,14 +114,7 @@ export function renderToursTab(container, config, savedState) {
       <div class="lfhte-filter-group">
         <label>Duration</label>
         <select id="lfhte-filter-duration">
-          <option value="all">All Durations</option>
-          <option value="4">4-Day</option>
-          <option value="5">5-Day</option>
-          <option value="7">7-Day</option>
-          <option value="safari7">7-Day Safari</option>
-          <option value="safari9">9-Day Safari</option>
-          <option value="safari10">10-Day Safari</option>
-          <option value="private">Private</option>
+          ${durationOptions()}
         </select>
       </div>
       <div class="lfhte-filter-group lfhte-season-multi">
@@ -108,6 +122,7 @@ export function renderToursTab(container, config, savedState) {
         <div class="lfhte-multi-select" id="lfhte-filter-season">
           <div class="lfhte-multi-select-btn" id="lfhte-season-btn">All Months</div>
           <div class="lfhte-multi-select-dropdown" id="lfhte-season-dropdown" style="display:none;">
+            <label class="lfhte-multi-select-item"><input type="checkbox" value="dec"> December</label>
             <label class="lfhte-multi-select-item"><input type="checkbox" value="jan"> January</label>
             <label class="lfhte-multi-select-item"><input type="checkbox" value="feb"> February</label>
             <label class="lfhte-multi-select-item"><input type="checkbox" value="mar"> March</label>
@@ -115,10 +130,22 @@ export function renderToursTab(container, config, savedState) {
           </div>
         </div>
       </div>
-      <span class="lfhte-results-count" id="lfhte-results-count">${LFH_TOURS.length} tours</span>
+      <span class="lfhte-results-count" id="lfhte-results-count">${season().tours.length} tours</span>
     </div>
   `;
   container.appendChild(filterBar);
+
+  // One tab per season in LFH_SEASONS, so the next season is a data change only.
+  function showSeason() {
+    filterBar.querySelectorAll('.lfhte-season-tab').forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.season === _state.tourSeason));
+  }
+  showSeason();
+
+  // The CSS shows the filters only on the list of tours.
+  function setView(view) {
+    _state.currentView = view;
+    filterBar.dataset.view = view;
+  }
 
   // Content Area
   const content = document.createElement('div');
@@ -158,7 +185,7 @@ export function renderToursTab(container, config, savedState) {
     filterBar.querySelector('#lfhte-filter-duration').value = _state.activeFilters.duration;
   }
   if (_state.activeFilters.season && _state.activeFilters.season.length > 0) {
-    const labels = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr' };
+    const labels = { dec: 'Dec', jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr' };
     _state.activeFilters.season.forEach(m => {
       const cb = filterBar.querySelector(`#lfhte-season-dropdown input[value="${m}"]`);
       if (cb) cb.checked = true;
@@ -169,7 +196,7 @@ export function renderToursTab(container, config, savedState) {
 
   // Restore view or render grid
   if (savedState?.currentView === 'detail' && savedState.currentTourId) {
-    const tour = LFH_TOURS.find(t => t.id === savedState.currentTourId);
+    const tour = findTour(savedState.currentTourId);
     if (tour) {
       renderTourDetail(tour);
     } else {
@@ -183,7 +210,7 @@ export function renderToursTab(container, config, savedState) {
 
   // If initial tourId provided, go to detail
   if (tourId && !savedState) {
-    const tour = LFH_TOURS.find(t => t.id === tourId);
+    const tour = findTour(tourId);
     if (tour) {
       setTimeout(() => renderTourDetail(tour), 300);
     }
@@ -196,7 +223,7 @@ export function renderToursTab(container, config, savedState) {
   // ========================================================================
 
   function renderTourGrid() {
-    _state.currentView = 'grid';
+    setView('grid');
     filterBar.style.display = '';
 
     const grid = document.createElement('div');
@@ -268,7 +295,7 @@ export function renderToursTab(container, config, savedState) {
       const tourId = card.querySelector('.lfhte-view-detail')?.dataset.tourId;
       if (tourId) {
         card.addEventListener('click', () => {
-          const tour = LFH_TOURS.find(t => t.id === tourId);
+          const tour = findTour(tourId);
           if (tour) renderTourDetail(tour);
         });
       }
@@ -287,7 +314,7 @@ export function renderToursTab(container, config, savedState) {
   // ========================================================================
 
   function renderTourDetail(tour) {
-    _state.currentView = 'detail';
+    setView('detail');
     _state.currentTourId = tour.id;
     trackHubTourViewed(tour.name);
     filterBar.style.display = '';
@@ -331,8 +358,31 @@ export function renderToursTab(container, config, savedState) {
           </table>
         ` + verticalNoteHTML;
       }
+    } else if (tour.privatePrices) {
+      pricingHTML = [1, 2].map(groups => {
+        const list = tour.privatePrices.filter(p => p.groups === groups);
+        const head = `${groups === 1 ? '1 group (up to 4 guests)' : '2 groups (up to 8 guests)'}`;
+        // Phones: one small table per lodge and length, so no price is cut off.
+        const tables = isMobile
+          ? list.map(p => `
+              <table class="lfhte-pricing-table lfhte-private-table">
+                <thead><tr><th colspan="2">${lodgeName(p.lodge)}, ${p.days} days (${p.hours} flying hours*)</th></tr></thead>
+                <tbody>${p.prices.map((price, i) => `<tr><td>${tour.privatePeriods[i]}</td><td>${price}</td></tr>`).join('')}</tbody>
+              </table>`).join('')
+          : `
+              <table class="lfhte-pricing-table lfhte-private-table">
+                <thead><tr><th>Lodge</th><th>Days</th><th>Flying time*</th>${tour.privatePeriods.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+                <tbody>${list.map(p => `<tr>
+                  <td><button class="lfhte-lodge-name-link" data-lodge-id="${p.lodge}">${lodgeName(p.lodge)}</button></td>
+                  <td>${p.days}</td><td>${p.hours} hours</td>${p.prices.map(price => `<td>${price}</td>`).join('')}
+                </tr>`).join('')}</tbody>
+              </table>`;
+        return `<h4 class="lfhte-private-group">${head}</h4>${tables}`;
+      }).join('') + `<p class="lfhte-pricing-note">*Guaranteed helicopter flying time. Dec & Jan: ${
+        tour.privatePrices.filter(p => p.lodge === 'bell2')
+          .map(p => `${p.hoursEarly} hours for ${p.days} days with ${p.groups} group${p.groups > 1 ? 's' : ''}`).join(', ')}.</p>`;
     } else {
-      // Fallback: Early/Peak table (private tours)
+      // Fallback: Early/Peak table (2027 private tours)
       let pricingRows = '';
       if (tour.pricing.safari) {
         pricingRows = `<tr><td>Safari Rate</td><td>${tour.pricing.safari.peak || '—'}</td></tr>`;
@@ -366,7 +416,7 @@ export function renderToursTab(container, config, savedState) {
 
 
 
-    const includedList = tour.id === 'private' ? INCLUDED_ITEMS_PRIVATE : INCLUDED_ITEMS_REGULAR;
+    const includedList = tour.id === 'private' ? (tour.includedItems || INCLUDED_ITEMS_PRIVATE) : INCLUDED_ITEMS_REGULAR;
     const includedHTML = includedList.map(
       item => `<div class="lfhte-included-item"><span class="lfhte-check-icon">&#10003;</span> ${item}</div>`
     ).join('');
@@ -403,11 +453,8 @@ export function renderToursTab(container, config, savedState) {
             <div class="lfhte-stat-label">Duration</div>
           </div>
           ${tour.verticalGuarantee ? `<div class="lfhte-stat-box">
-            <div class="lfhte-stat-value">${tour.verticalGuarantee}${tour.id !== 'private' ? '*' : ''}</div>
+            <div class="lfhte-stat-value">${tour.verticalGuarantee}${tour.verticalNote ? '*' : ''}</div>
             <div class="lfhte-stat-label">Vertical Guarantee</div>
-          </div>` : tour.id === '4day' ? `<div class="lfhte-stat-box">
-            <div class="lfhte-stat-value">March Only</div>
-            <div class="lfhte-stat-label">Availability</div>
           </div>` : ''}
           <div class="lfhte-stat-box">
             <div class="lfhte-stat-value">${tour.skillLevel.replace(' / Expert', '')}</div>
@@ -418,14 +465,14 @@ export function renderToursTab(container, config, savedState) {
             <div class="lfhte-stat-label">${tour.id === 'private' ? 'of 4 (up to 8 pax)' : 'Guest:Guide'}</div>
           </div>
         </div>
-        ${tour.id !== 'private' && tour.verticalGuarantee ? '<p class="lfhte-vertical-note">*Vertical guarantee varies by week and time of season.</p>' : ''}
+        ${tour.verticalNote ? '<p class="lfhte-vertical-note">*Some early-season tours have a lower guarantee. See the note under the prices.</p>' : ''}
 
         <div class="lfhte-detail-section">
-          <h3 class="lfhte-section-title">Pricing (CAD per person)</h3>
+          <h3 class="lfhte-section-title">${_state.tourSeason} Pricing (CAD ${tour.id === 'private' ? 'per private tour' : 'per person'})</h3>
           ${pricingHTML}
           <p class="lfhte-pricing-note">${tour.id === 'private'
             ? '5% GST applies. 20% deposit to confirm. Unlimited vertical included — no extra charges.'
-            : '5% GST applies. 20% deposit to confirm. Extra vertical: $218/1,000m.'
+            : `5% GST applies. 20% deposit to confirm. Extra vertical: ${season().extraVertical}.`
           }</p>
         </div>
 
@@ -500,7 +547,7 @@ export function renderToursTab(container, config, savedState) {
         action: 'tour_inquiry',
         source: 'tour_explorer',
         tourId: tour.id,
-        tourName: tour.name,
+        tourName: withSeason(tour),
         lodge: tour.lodges.join(', '),
         duration: tour.duration,
       });
@@ -545,7 +592,7 @@ export function renderToursTab(container, config, savedState) {
   // ========================================================================
 
   function openReplaceBooking(tour) {
-    _state.currentView = 'booking';
+    setView('booking');
     filterBar.style.display = 'none';
     trackHubHighIntent('book:' + tour.name);
     silentVariableUpdate('ext_last_action', 'booking_form_opened');
@@ -573,7 +620,7 @@ export function renderToursTab(container, config, savedState) {
     content.appendChild(bookingContainer);
 
     renderBookingForm(formContainer, {
-      tour,
+      tour: { ...tour, name: withSeason(tour) },
       webhookUrl,
       variant: 'replace',
       conversationId,
@@ -599,7 +646,7 @@ export function renderToursTab(container, config, savedState) {
       action: 'booking_request_submitted',
       source: 'tour_explorer',
       tourId: tour.id,
-      tourName: tour.name,
+      tourName: withSeason(tour),
       requestType: payload.bookingRequest.requestType,
     });
 
@@ -616,8 +663,8 @@ export function renderToursTab(container, config, savedState) {
   // ========================================================================
 
   function renderCompareView() {
-    _state.currentView = 'compare';
-    const tours = _state.compareTours.map(id => LFH_TOURS.find(t => t.id === id)).filter(Boolean);
+    setView('compare');
+    const tours = _state.compareTours.map(findTour).filter(Boolean);
     silentVariableUpdate('ext_tours_compared', _state.compareTours.join(','));
 
     const compare = document.createElement('div');
@@ -663,7 +710,7 @@ export function renderToursTab(container, config, savedState) {
     compare.innerHTML = `
       <div class="lfhte-compare-header">
         <button class="lfhte-back-btn" id="lfhte-compare-back">&larr; Back to Tours</button>
-        <h2 class="lfhte-compare-title">Comparing ${tours.length} Tours</h2>
+        <h2 class="lfhte-compare-title">Comparing ${tours.length} Tours, ${_state.tourSeason} Season</h2>
       </div>
       ${compareBody}
       <div class="lfhte-compare-actions">
@@ -705,7 +752,7 @@ export function renderToursTab(container, config, savedState) {
 
     compareTray.style.display = 'flex';
     const thumbs = _state.compareTours.map(id => {
-      const t = LFH_TOURS.find(tour => tour.id === id);
+      const t = findTour(id);
       return t
         ? `<div class="lfhte-tray-thumb">
              <div class="lfhte-tray-img" style="background-image:url('${t.thumbnailImage}')"></div>
@@ -735,7 +782,7 @@ export function renderToursTab(container, config, savedState) {
   // ========================================================================
 
   function applyFilters() {
-    _state.filteredTours = LFH_TOURS.filter(tour => {
+    _state.filteredTours = season().tours.filter(tour => {
       if (_state.activeFilters.lodge !== 'all') {
         if (_state.activeFilters.lodge === 'both') {
           if (!tour.lodges.includes('both')) return false;
@@ -744,14 +791,7 @@ export function renderToursTab(container, config, savedState) {
         }
       }
       if (_state.activeFilters.duration !== 'all') {
-        const d = _state.activeFilters.duration;
-        if (d === 'private') {
-          if (tour.id !== 'private') return false;
-        } else if (d.startsWith('safari')) {
-          if (tour.id !== d) return false;
-        } else {
-          if (tour.durationDays !== parseInt(d) || tour.id.startsWith('safari')) return false;
-        }
+        if (tour.id !== _state.activeFilters.duration) return false;
       }
       if (_state.activeFilters.season && _state.activeFilters.season.length > 0) {
         if (!tour.months || !tour.months.some(m => _state.activeFilters.season.includes(m))) return false;
@@ -766,6 +806,24 @@ export function renderToursTab(container, config, savedState) {
     }
     renderTourGrid();
   }
+
+  filterBar.querySelector('.lfhte-season-tabs').addEventListener('click', (e) => {
+    const year = e.target.closest('.lfhte-season-tab')?.dataset.season;
+    if (!year || year === _state.tourSeason) return;
+    const openTourId = _state.currentView === 'detail' ? _state.currentTourId : null;
+    _state.tourSeason = year;
+    showSeason();
+    // Drop choices that do not exist in the other season (6-day, 7-day Safari).
+    if (!findTour(_state.activeFilters.duration)) _state.activeFilters.duration = 'all';
+    const durationSelect = filterBar.querySelector('#lfhte-filter-duration');
+    durationSelect.innerHTML = durationOptions();
+    durationSelect.value = _state.activeFilters.duration;
+    _state.compareTours = _state.compareTours.filter(findTour);
+    updateCompareTray();
+    trackHubFilterUsed('season:' + _state.tourSeason);
+    applyFilters();
+    if (openTourId && findTour(openTourId)) renderTourDetail(findTour(openTourId));
+  });
 
   filterBar.querySelector('#lfhte-filter-lodge')?.addEventListener('change', (e) => {
     _state.activeFilters.lodge = e.target.value;
@@ -797,7 +855,7 @@ export function renderToursTab(container, config, savedState) {
         selected.push(c.value);
       });
       _state.activeFilters.season = selected;
-      const labels = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr' };
+      const labels = { dec: 'Dec', jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr' };
       seasonBtn.textContent = selected.length === 0
         ? 'All Months'
         : selected.map(s => labels[s]).join(', ');
@@ -832,10 +890,23 @@ export function buildToursStyles() {
 }
 
 .lfhte-filter-bar {
-  padding: 12px 20px; background: ${LFH_COLORS.infoBox};
+  background: ${LFH_COLORS.infoBox};
   border-bottom: 1px solid ${LFH_COLORS.border}; flex-shrink: 0;
 }
-.lfhte-filters-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.lfhte-season-tabs {
+  display: flex; gap: 6px; padding: 7px 20px 0; background: ${LFH_COLORS.textPrimary};
+}
+.lfhte-season-tab {
+  flex: 1; height: 44px; border: none; border-radius: 9px 9px 0 0;
+  background: #5d656b; color: #fff; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700;
+}
+.lfhte-season-tab[aria-pressed="true"] { background: ${LFH_COLORS.infoBox}; color: ${LFH_COLORS.textPrimary}; cursor: default; }
+.lfhte-season-tab:not([aria-pressed="true"]):hover { background: #6b747a; }
+.lfhte-filter-bar:not([data-view="grid"]) .lfhte-filters-row { display: none; }
+.lfhte-private-group { font-size: 13px; margin: 14px 0 6px; color: ${LFH_COLORS.textPrimary}; }
+.lfhte-private-table { margin-bottom: 10px; }
+.lfhte-filters-row { padding: 10px 20px 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .lfhte-filter-group { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 130px; }
 .lfhte-filter-group label {
   font-family: 'Inter', sans-serif; font-size: 10px;
@@ -1313,9 +1384,12 @@ export function buildToursStyles() {
   .lfhte-pricing-table tr { display: table; width: 100%; table-layout: fixed; }
   .lfhte-hero-image { height: 200px; }
   .lfhte-hero-img { max-height: 250px; }
-  .lfhte-filter-bar { padding: 10px 12px; }
+  .lfhte-season-tabs { padding: 7px 12px 0; }
+  .lfhte-filters-row { padding: 8px 12px 10px; }
   .lfhte-filter-group { min-width: 0; flex: 1 1 30%; }
   .lfhte-filter-group select { padding: 6px 8px; }
+  .lfhte-multi-select-btn { min-width: 0; }
+  .lfhte-multi-select-dropdown { left: auto; right: 0; }
   .lfhte-results-count { display: none; }
   .lfhte-included-grid { grid-template-columns: 1fr; }
   .lfhte-detail-actions-bottom .lfhte-actions-row { flex-wrap: wrap; }

@@ -87,16 +87,16 @@ export const LFH_LODGES = {
       dining: 'Communal dining room in the main lodge with a full bar upstairs.',
       amenities: ['Hot tub', 'Sauna', 'Fitness centre', 'Games room', 'Gift shop', 'Bar', 'Boot room'],
       activities: ['Snowshoeing', 'Fat biking', 'Polar Dips', 'Skeet shooting'],
-      connectivity: 'Off-grid, no cell service, high-speed internet available.',
+      connectivity: 'Off-grid, no cell service, fiber optic internet (medium speed).',
       helipad: 'On-site, depart directly from lodge.',
     },
     terrain: {
-      skillLevel: 'Strong Intermediate.',
+      skillLevel: 'Strong Intermediate to Expert.',
       type: 'Coast and Skeena Mountains.',
       characteristics: ['Peaks', 'Wide Open Bowls', 'Glaciers', 'Natural Glades', 'Tree Skiing'],
       treeSkiing: 'Close to lodge. Natural and man-made gladed skiing.',
       commute: 'Lodge departures. 5 min flights to closest runs.',
-      snowfall: '10-15 meters per winter.',
+      snowfall: '10-18 meters per winter.',
       aerialImage: 'https://www.lastfrontierheli.com/wp-content/uploads/2018/08/2-bell-2-lodge-skeena-mountains-aerial-context.jpg',
       runPhotos: [
         'https://www.lastfrontierheli.com/wp-content/uploads/2018/08/1-heli-skiing-terrain-bell-2-lodge.jpg',
@@ -196,13 +196,13 @@ const COMPARISON_CATEGORIES = [
   },
   {
     label: 'Terrain Level',
-    bell2: 'Strong Intermediate.',
+    bell2: 'Strong Intermediate to Expert.',
     ripley: 'Advanced to Expert.',
     icon: '⛰',
   },
   {
     label: 'Snowfall',
-    bell2: '10-15 meters per winter.',
+    bell2: '10-18 meters per winter.',
     ripley: '15-25 meters per winter.',
     icon: '❄',
   },
@@ -574,7 +574,7 @@ export function openLodgeCompareModal(focusLodge = null, initialTab = 'overview'
               <div class="lfhlc-overview-quick-stats">
                 <span class="lfhlc-quick-stat">${bell2.capacity} guests</span>
                 <span class="lfhlc-quick-stat">${bell2.style}</span>
-                <span class="lfhlc-quick-stat">${bell2.terrain.skillLevel.replace(/\.$/, '')}+</span>
+                <span class="lfhlc-quick-stat">${bell2.terrain.skillLevel.replace(/\.$/, '')}</span>
               </div>
               <div class="lfhlc-card-actions">
                 <button class="lfhlc-btn-primary lfhlc-view-lodge-btn" data-lodge="bell2">Explore Bell 2</button>
@@ -594,7 +594,7 @@ export function openLodgeCompareModal(focusLodge = null, initialTab = 'overview'
               <div class="lfhlc-overview-quick-stats">
                 <span class="lfhlc-quick-stat">${ripley.capacity} guests</span>
                 <span class="lfhlc-quick-stat">${ripley.style}</span>
-                <span class="lfhlc-quick-stat">${ripley.terrain.skillLevel.replace(/\.$/, '')}+</span>
+                <span class="lfhlc-quick-stat">${ripley.terrain.skillLevel.replace(/\.$/, '')}</span>
               </div>
               <div class="lfhlc-card-actions">
                 <button class="lfhlc-btn-primary lfhlc-view-lodge-btn" data-lodge="ripley">Explore Ripley Creek</button>
