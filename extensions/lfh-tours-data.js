@@ -33,7 +33,7 @@ export const LFH_TOURS = [
     lodges: ['bell2', 'ripley'],
     duration: '4 days',
     durationDays: 4,
-    verticalGuarantee: '',
+    verticalGuarantee: '17,500m',
     months: ['mar'],
     pricing: {
       bell2: { peak: '$13,220' },
@@ -60,7 +60,7 @@ export const LFH_TOURS = [
       'https://yannicksegaar.github.io/lfh-cdn/images/lodge-images/ripley-banner/Ripley-06.jpg',
       'https://yannicksegaar.github.io/lfh-cdn/images/lodge-images/ripley-banner/Ripley-01.jpg',
     ],
-    bestFor: ['Quick Trip', 'Budget Friendly', 'March Only'],
+    bestFor: ['Quick Trip', 'March Only'],
   },
   {
     id: '5day',
@@ -77,10 +77,10 @@ export const LFH_TOURS = [
       ripley: { early: '$11,760 - $12,940', peak: '$13,370 - $14,450', late: '$12,460 - $13,360' },
     },
     pricingWeeks: [
-      { tourNo: '2027-5-5', dates: 'Jan 13 - 18', bell2: '$13,210', ripley: '$11,760' },
-      { tourNo: '2027-6-5', dates: 'Jan 18 - 23', bell2: '$14,570', ripley: '$12,940' },
-      { tourNo: '2027-8-5', dates: 'Jan 30 - Feb 4', bell2: '$15,040', ripley: '$13,370' },
-      { tourNo: '2027-9-5', dates: 'Feb 11 - 16', bell2: '$16,270', ripley: '$14,450' },
+      { tourNo: '2027-05-5', dates: 'Jan 13 - 18', bell2: '$13,210', ripley: '$11,760' },
+      { tourNo: '2027-06-5', dates: 'Jan 18 - 23', bell2: '$14,570', ripley: '$12,940' },
+      { tourNo: '2027-08-5', dates: 'Jan 30 - Feb 4', bell2: '$15,040', ripley: '$13,370' },
+      { tourNo: '2027-09-5', dates: 'Feb 11 - 16', bell2: '$16,270', ripley: '$14,450' },
       { tourNo: '2027-10-5', dates: 'Feb 16 - 21', bell2: '$16,270', ripley: '$14,450' },
       { tourNo: '2027-12-5', dates: 'Feb 28 - Mar 5', bell2: '$16,270', ripley: '$14,450' },
       { tourNo: '2027-14-5', dates: 'Mar 16 - 21', bell2: '$16,270', ripley: '$14,450' },
@@ -118,16 +118,16 @@ export const LFH_TOURS = [
     duration: '7 days',
     durationDays: 7,
     verticalGuarantee: '30,500m',
-    months: ['jan', 'feb', 'mar'],
+    months: ['dec', 'jan', 'feb', 'mar'],
     pricing: {
       bell2: { early: '$16,750 - $18,030', peak: '$20,270 - $21,820', late: '$20,970' },
       ripley: { early: '$15,580 - $18,010', peak: '$19,380', late: '$18,630' },
     },
     pricingWeeks: [
-      { tourNo: '2027-4', dates: 'Dec 30 - Jan 6', bell2: '$16,750', ripley: null },
-      { tourNo: '2027-5', dates: 'Jan 6 - 13', bell2: '$18,030', ripley: '$15,580' },
-      { tourNo: '2027-7', dates: 'Jan 23 - 30', bell2: '$20,270', ripley: '$18,010' },
-      { tourNo: '2027-9', dates: 'Feb 4 - 11', bell2: '$21,820', ripley: '$19,380' },
+      { tourNo: '2027-04', dates: 'Dec 30 - Jan 6', bell2: '$16,750', ripley: null },
+      { tourNo: '2027-05', dates: 'Jan 6 - 13', bell2: '$18,030', ripley: '$15,580' },
+      { tourNo: '2027-07', dates: 'Jan 23 - 30', bell2: '$20,270', ripley: '$18,010' },
+      { tourNo: '2027-09', dates: 'Feb 4 - 11', bell2: '$21,820', ripley: '$19,380' },
       { tourNo: '2027-11', dates: 'Feb 21 - 28', bell2: '$21,820', ripley: '$19,380' },
       { tourNo: '2027-13', dates: 'Mar 5 - 12', bell2: '$21,820', ripley: '$19,380' },
       { tourNo: '2027-15', dates: 'Mar 21 - 28', bell2: '$20,970', ripley: '$18,630' },
@@ -167,7 +167,7 @@ export const LFH_TOURS = [
       safari: { peak: '$20,940' },
     },
     pricingWeeks: [
-      { tourNo: '2027-9', dates: 'Feb 4 - 11', price: '$20,940' },
+      { tourNo: '2027-09', dates: 'Feb 4 - 11', price: '$20,940' },
     ],
     priceFrom: 20940,
     skillLevel: 'Intermediate-Expert',
@@ -243,10 +243,11 @@ export const LFH_TOURS = [
       safari: { early: '$23,620', peak: '$27,660', late: '$25,020' },
     },
     pricingWeeks: [
-      { tourNo: '2027-5-10', dates: 'Jan 13 - 23', price: '$23,620' },
-      { tourNo: '2027-9-10', dates: 'Feb 11 - 21', price: '$27,660' },
+      { tourNo: '2027-05-10', dates: 'Jan 13 - 23', price: '$23,620' },
+      { tourNo: '2027-09-10', dates: 'Feb 11 - 21', price: '$27,660' },
       { tourNo: '2027-16-10', dates: 'Mar 28 - Apr 7', price: '$25,020' },
     ],
+    verticalNote: 'Tour 2027-05-10: 35,200m guaranteed.',
     priceFrom: 23620,
     skillLevel: 'Intermediate-Expert',
     heroImage: 'https://yannicksegaar.github.io/lfh-cdn/images/tour-images/safari10/safari10_hero.png',
@@ -309,6 +310,138 @@ export const LFH_TOURS = [
     bestFor: ['Exclusive Groups', 'Unlimited Vertical', 'VIP Experience'],
   },
 ];
+
+// ============================================================================
+// 2028 SEASON
+// Texts and photos come from LFH_TOURS; dates, prices and guarantees are replaced.
+// Check against the price lists: last_frontier_cc/scripts/check-widget-tours.mjs
+// ============================================================================
+
+const IMG = 'https://yannicksegaar.github.io/lfh-cdn/images';
+
+// `pricing` and `pricingTwoGroup` hold 2027 prices, so they are always cleared.
+const for2028 = (id, changes) => ({
+  ...LFH_TOURS.find((t) => t.id === id),
+  pricing: null,
+  pricingTwoGroup: null,
+  verticalNote: '',
+  ...changes,
+});
+
+export const LFH_TOURS_2028 = [
+  for2028('4day', {
+    pricingWeeks: [
+      { tourNo: '2028-14-4', dates: 'Mar 15 - 19', bell2: '$14,280', ripley: '$12,710' },
+    ],
+    priceFrom: 12710,
+  }),
+  for2028('5day', {
+    pricingWeeks: [
+      { tourNo: '2028-05-5', dates: 'Jan 11 - 16', bell2: '$12,050', ripley: '$10,730' },
+      { tourNo: '2028-07-5', dates: 'Jan 22 - 27', bell2: '$13,560', ripley: '$12,050' },
+      { tourNo: '2028-08-5', dates: 'Jan 27 - Feb 1', bell2: '$14,290', ripley: '$12,700' },
+      { tourNo: '2028-09-5', dates: 'Feb 8 - 13', bell2: '$17,570', ripley: '$15,610' },
+      { tourNo: '2028-10-5', dates: 'Feb 13 - 18', bell2: '$17,570', ripley: '$15,610' },
+      { tourNo: '2028-13-5', dates: 'Mar 3 - 8', bell2: '$17,570', ripley: '$15,610' },
+      { tourNo: '2028-15-5', dates: 'Mar 19 - 24', bell2: '$17,570', ripley: '$15,610' },
+      { tourNo: '2028-17-5', dates: 'Mar 30 - Apr 4', bell2: '$14,700', ripley: '$13,070' },
+      { tourNo: '2028-18-5', dates: 'Apr 4 - 9', bell2: '$13,960', ripley: '$12,400' },
+      { tourNo: '2028-19-5', dates: 'Apr 9 - 14', bell2: '$13,150', ripley: '$11,680' },
+      { tourNo: '2028-20-5', dates: 'Apr 14 - 19', bell2: '$12,620', ripley: '$11,210' },
+    ],
+    verticalNote: 'Tours 2028-05-5, 2028-07-5 and 2028-08-5: 17,600m guaranteed.',
+    priceFrom: 10730,
+  }),
+  for2028('5day', {
+    id: '6day',
+    name: '6-Day Tour',
+    subtitle: 'One More Day in the Mountains',
+    description: 'Six days of helicopter skiing at Bell 2 Lodge or Ripley Creek, with a 26,100 vertical meter guarantee. Offered on two dates in January and one in late March.',
+    duration: '6 days',
+    durationDays: 6,
+    verticalGuarantee: '26,100m',
+    months: ['jan', 'mar'],
+    pricingWeeks: [
+      { tourNo: '2028-05-6', dates: 'Jan 5 - 11', bell2: '$14,280', ripley: '$12,520' },
+      { tourNo: '2028-06-6', dates: 'Jan 16 - 22', bell2: '$15,900', ripley: '$14,120' },
+      { tourNo: '2028-16-6', dates: 'Mar 24 - 30', bell2: '$17,610', ripley: '$15,660' },
+    ],
+    verticalNote: 'Tours 2028-05-6 and 2028-06-6: 20,900m guaranteed.',
+    priceFrom: 12520,
+    heroImage: `${IMG}/tour-images/7day/7day_AS.jpg`,
+    thumbnailImage: `${IMG}/tour-images/7day/7day_AS.jpg`,
+    galleryImages: [
+      `${IMG}/tour-images/7day/7day_AS.jpg`,
+      ...LFH_TOURS.find((t) => t.id === '5day').galleryImages.slice(1),
+    ],
+    bestFor: ['New for 2028', 'January & March'],
+  }),
+  for2028('7day', {
+    months: ['dec', 'jan', 'feb', 'mar'],
+    pricingWeeks: [
+      { tourNo: '2028-03', dates: 'Dec 22 - 29, 2027', bell2: '$15,320', ripley: null },
+      { tourNo: '2028-04', dates: 'Dec 29, 2027 - Jan 5, 2028', bell2: '$16,030', ripley: null },
+      { tourNo: '2028-09', dates: 'Feb 1 - 8', bell2: '$22,690', ripley: '$20,160' },
+      { tourNo: '2028-11', dates: 'Feb 18 - 25', bell2: '$23,570', ripley: '$20,930' },
+      { tourNo: '2028-12', dates: 'Feb 25 - Mar 3', bell2: '$23,570', ripley: '$20,930' },
+      { tourNo: '2028-14', dates: 'Mar 8 - 15', bell2: '$23,570', ripley: '$20,930' },
+    ],
+    verticalNote: 'Tours 2028-03 and 2028-04: 24,400m guaranteed.',
+    priceFrom: 15320,
+  }),
+  for2028('safari9', {
+    pricingWeeks: [
+      { tourNo: '2028-14-9', dates: 'Mar 15 - 24', price: '$27,080' },
+    ],
+    priceFrom: 27080,
+  }),
+  for2028('safari10', {
+    pricingWeeks: [
+      { tourNo: '2028-07-10', dates: 'Jan 22 - Feb 1', price: '$22,440' },
+      { tourNo: '2028-09-10', dates: 'Feb 8 - 18', price: '$29,870' },
+      { tourNo: '2028-17-10', dates: 'Mar 30 - Apr 9', price: '$25,770' },
+    ],
+    verticalNote: 'Tour 2028-07-10: 35,200m guaranteed.',
+    priceFrom: 22440,
+  }),
+  for2028('private', {
+    description: 'The most exclusive heliskiing concept: unlimited vertical with your own dedicated A-Star helicopter and two private guides. Includes a meet and greet at Vancouver airport (YVR) and limousine transfers in Vancouver between the airport and your hotel.',
+    months: ['dec', 'jan', 'feb', 'mar', 'apr'],
+    includedItems: [
+      'Your own private helicopter.',
+      'Unlimited skiing within your guaranteed flying time.',
+      'Two private mountain guides.',
+      'Meet and greet at Vancouver airport (YVR).',
+      'Limousine transfers in Vancouver between airport and hotel.',
+      'Double occupancy accommodation and meals.',
+      'Ski and snowboard equipment.',
+      'All safety gear — ABS airbag, radio, probe and shovel.',
+    ],
+    privatePeriods: ['Dec & Jan', 'Early Feb', 'Mid Feb - Mid Mar', 'Late Mar & Apr'],
+    // hours = guaranteed flying time; hoursEarly = the lower guarantee in Dec & Jan
+    privatePrices: [
+      { lodge: 'bell2', groups: 1, days: 7, hours: 7, hoursEarly: 5.6, prices: ['$117,650', '$156,210', '$162,220', '$141,400'] },
+      { lodge: 'bell2', groups: 1, days: 5, hours: 5, hoursEarly: 4, prices: ['$88,490', '$117,210', '$121,720', '$106,100'] },
+      { lodge: 'ripley', groups: 1, days: 7, hours: 7, hoursEarly: 5.6, prices: ['$109,840', '$146,740', '$152,390', '$132,830'] },
+      { lodge: 'ripley', groups: 1, days: 5, hours: 5, hoursEarly: 4, prices: ['$82,560', '$108,060', '$112,210', '$97,810'] },
+      { lodge: 'bell2', groups: 2, days: 7, hours: 14, hoursEarly: 11.2, prices: ['$179,530', '$238,520', '$247,700', '$215,910'] },
+      { lodge: 'bell2', groups: 2, days: 5, hours: 10, hoursEarly: 8, prices: ['$137,990', '$179,240', '$186,140', '$162,250'] },
+      { lodge: 'ripley', groups: 2, days: 7, hours: 14, hoursEarly: 11.2, prices: ['$165,270', '$214,760', '$223,020', '$194,400'] },
+      { lodge: 'ripley', groups: 2, days: 5, hours: 10, hoursEarly: 8, prices: ['$128,160', '$163,650', '$169,950', '$148,140'] },
+    ],
+    priceFrom: 82560,
+  }),
+];
+
+export const LFH_SEASONS = {
+  2027: { label: '2027 Season', sub: 'Dec 2026 - Apr 2027', extraVertical: '$218/1,000m', tours: LFH_TOURS },
+  2028: { label: '2028 Season', sub: 'Dec 2027 - Apr 2028', extraVertical: '$226/1,000m', tours: LFH_TOURS_2028 },
+};
+
+// 2027 until its last tour ends (Apr 12, 2027), then 2028.
+export function defaultSeason(today = new Date()) {
+  return today < new Date(2027, 3, 13) ? '2027' : '2028';
+}
 
 // ============================================================================
 // SHARED CONSTANTS

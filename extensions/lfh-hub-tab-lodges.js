@@ -149,7 +149,7 @@ export function renderLodgesTab(container, config, savedState) {
               <div class="lfhlc-overview-quick-stats">
                 <span class="lfhlc-quick-stat">${bell2.capacity} guests</span>
                 <span class="lfhlc-quick-stat">${bell2.style}</span>
-                <span class="lfhlc-quick-stat">${bell2.terrain.skillLevel.replace(/\.$/, '')}+</span>
+                <span class="lfhlc-quick-stat">${bell2.terrain.skillLevel.replace(/\.$/, '')}</span>
               </div>
               <div class="lfhlc-card-actions">
                 <button class="lfhlc-btn-primary lfhlc-view-lodge-btn" data-lodge="bell2">Explore Bell 2</button>
@@ -169,7 +169,7 @@ export function renderLodgesTab(container, config, savedState) {
               <div class="lfhlc-overview-quick-stats">
                 <span class="lfhlc-quick-stat">${ripley.capacity} guests</span>
                 <span class="lfhlc-quick-stat">${ripley.style}</span>
-                <span class="lfhlc-quick-stat">${ripley.terrain.skillLevel.replace(/\.$/, '')}+</span>
+                <span class="lfhlc-quick-stat">${ripley.terrain.skillLevel.replace(/\.$/, '')}</span>
               </div>
               <div class="lfhlc-card-actions">
                 <button class="lfhlc-btn-primary lfhlc-view-lodge-btn" data-lodge="ripley">Explore Ripley Creek</button>
