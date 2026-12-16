@@ -33,6 +33,26 @@
 * @author Last Frontier Heliskiing / RomAIx
 */
 
+import { LFH_SEASONS, defaultSeason } from './lfh-tours-data.js';
+
+// Dates come from the shared tour data, so this form and the tour pop-up always agree.
+// The value is what the team and the guest read in the emails.
+function tourDateOptions(openSeason) {
+  const years = Object.keys(LFH_SEASONS);
+  const tabs = years.map((year) => `
+    <button type="button" class="lfh-v3-season-btn" data-season="${year}" aria-pressed="${year === openSeason}">${LFH_SEASONS[year].label}</button>`).join('');
+  const lists = years.map((year) => `
+    <div data-season-list="${year}" ${year === openSeason ? '' : 'style="display:none;"'}>
+      ${LFH_SEASONS[year].tours.filter((tour) => tour.pricingWeeks).map((tour) => `
+        <div class="lfh-v3-multiselect-group-label">${tour.name}</div>
+        ${tour.pricingWeeks.map((w) => {
+          const bell2Only = w.bell2 && !w.ripley;
+          return `<label class="lfh-v3-multiselect-item"><input type="checkbox" value="${w.tourNo} (${tour.name}): ${w.dates}"><span>${w.dates}${bell2Only ? ' (Bell 2 Lodge only)' : ''}</span></label>`;
+        }).join('')}`).join('')}
+    </div>`).join('');
+  return `<div class="lfh-v3-season-switch" role="group" aria-label="Season">${tabs}</div>${lists}`;
+}
+
 export const LastFrontierLeadForm_v4_Unified = {
   name: 'LastFrontierLeadForm_v4_Unified',
   type: 'response',
@@ -405,6 +425,16 @@ export const LastFrontierLeadForm_v4_Unified = {
   letter-spacing: 0.3px; border-top: 1px solid ${colors.border};
 }
 .lfh-v3-multiselect-group-label:first-child { border-top: none; }
+.lfh-v3-season-switch {
+  display: flex; gap: 4px; padding: 4px 8px 8px; position: sticky; top: -4px;
+  background: #fff; border-bottom: 1px solid ${colors.border}; z-index: 1;
+}
+.lfh-v3-season-btn {
+  flex: 1; padding: 8px; border: 1px solid ${colors.border}; border-radius: 6px;
+  background: #fff; color: ${colors.textPrimary}; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+}
+.lfh-v3-season-btn[aria-pressed="true"] { background: ${colors.primaryRed}; border-color: ${colors.primaryRed}; color: #fff; }
 .lfh-v3-multiselect-item {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 12px; font-size: 13px; color: ${colors.textPrimary};
@@ -955,33 +985,7 @@ export const LastFrontierLeadForm_v4_Unified = {
         <div class="lfh-v3-multiselect" id="lfh-v3-tourDateMulti">
           <button type="button" class="lfh-v3-multiselect-btn" id="lfh-v3-tourDateBtn">Select tour dates</button>
           <div class="lfh-v3-multiselect-dropdown" id="lfh-v3-tourDateDropdown" style="display:none;">
-            <div class="lfh-v3-multiselect-group-label">7 Day Tours</div>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-04: Dec 30 - Jan 6"><span>Dec 30 - Jan 6</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-05: Jan 6 - 13"><span>Jan 6 - 13</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-07: Jan 23 - 30"><span>Jan 23 - 30</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-09: Feb 4 - 11"><span>Feb 4 - 11</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-11: Feb 21 - 28"><span>Feb 21 - 28</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-13: Mar 5 - 12"><span>Mar 5 - 12</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-15: Mar 21 - 28"><span>Mar 21 - 28</span></label>
-            <div class="lfh-v3-multiselect-group-label">5 Day Tours</div>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-05-5: Jan 13 - 18"><span>Jan 13 - 18</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-06-5: Jan 18 - 23"><span>Jan 18 - 23</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-08-5: Jan 30 - Feb 4"><span>Jan 30 - Feb 4</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-09-5: Feb 11 - 16"><span>Feb 11 - 16</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-10-5: Feb 16 - 21"><span>Feb 16 - 21</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-12-5: Feb 28 - Mar 5"><span>Feb 28 - Mar 5</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-14-5: Mar 16 - 21"><span>Mar 16 - 21</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-16-5: Mar 28 - Apr 2"><span>Mar 28 - Apr 2</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-17-5: Apr 2 - 7"><span>Apr 2 - 7</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-18-5: Apr 7 - 12"><span>Apr 7 - 12</span></label>
-            <div class="lfh-v3-multiselect-group-label">4 Day Tours</div>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-14-4: Mar 12 - 16"><span>Mar 12 - 16</span></label>
-            <div class="lfh-v3-multiselect-group-label">Safari Tours</div>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-05-10: Jan 13 - 23"><span>10-Day: Jan 13 - 23</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-09-10: Feb 11 - 21"><span>10-Day: Feb 11 - 21</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-16-10: Mar 28 - Apr 7"><span>10-Day: Mar 28 - Apr 7</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-14-9: Mar 12 - 21"><span>9-Day: Mar 12 - 21</span></label>
-            <label class="lfh-v3-multiselect-item"><input type="checkbox" value="2027-09-7s: Feb 4 - 11"><span>7-Day: Feb 4 - 11</span></label>
+            ${tourDateOptions(defaultSeason())}
             <div class="lfh-v3-multiselect-done"><button type="button" class="lfh-v3-multiselect-done-btn">Done</button></div>
           </div>
         </div>
@@ -1401,9 +1405,22 @@ export const LastFrontierLeadForm_v4_Unified = {
         e.stopPropagation();
         const isOpen = tourDateDropdown.style.display !== 'none';
         tourDateDropdown.style.display = isOpen ? 'none' : 'block';
+        if (!isOpen) tourDateDropdown.scrollIntoView({ block: 'nearest' }); // keep "Done" in view
       });
 
       tourDateDropdown.addEventListener('click', (e) => { e.stopPropagation(); });
+
+      // Switching season only changes the visible list; dates ticked in the other season stay selected.
+      const seasonBtns = tourDateDropdown.querySelectorAll('.lfh-v3-season-btn');
+      seasonBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          seasonBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          tourDateDropdown.querySelectorAll('[data-season-list]').forEach(list => {
+            list.style.display = list.dataset.seasonList === btn.dataset.season ? '' : 'none';
+          });
+          tourDateDropdown.scrollTop = 0;
+        });
+      });
 
       tourDateDropdown.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', () => {
@@ -1626,7 +1643,7 @@ export const LastFrontierLeadForm_v4_Unified = {
           catSkied: getSelect('catSkied'),
           heliSkied: getSelect('heliSkied'),
           seasonPreference: SHOW_VISIT_TIMING ? getSelect('seasonPreference') : '',
-          tourDate: selectedTourDates.length > 0 ? selectedTourDates.join(', ') : '',
+          tourDate: selectedTourDates.length > 0 ? selectedTourDates.join('; ') : '',
           lodge: getSelect('lodge'),
           groupSize: getVal('#lfh-v3-groupSize') === '12' ? '12+' : getVal('#lfh-v3-groupSize'),
           additionalQuestions: getVal('#lfh-v3-additionalQuestions'),
@@ -1706,7 +1723,7 @@ export const LastFrontierLeadForm_v4_Unified = {
         return true;
       } catch (error) {
         console.error('Lead form v5.0.0 submission error:', error);
-        return true;
+        return false;
       }
     }
 
@@ -1766,6 +1783,7 @@ export const LastFrontierLeadForm_v4_Unified = {
         } else {
           showStep(2);
           showError('Something went wrong. Please try again.', 2);
+          container.querySelector('#lfh-v3-error-2').scrollIntoView({ block: 'nearest' }); // showStep scrolled to the top
         }
 
         isSubmitting = false;
